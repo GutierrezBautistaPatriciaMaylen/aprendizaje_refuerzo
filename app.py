@@ -874,6 +874,8 @@ def cb_animacion(alg, etapa, partida):
     return figura_animada(d, CFG["radio"]), fig_curvas_partida(d, CFG["radio"]), fig_cuadros(d, CFG["radio"])
 
 
+server = app.server                                 # lo usa el servidor web (gunicorn) cuando se publica en línea
+
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=8050)
-    app.run(debug=False, host="127.0.0.1", port=8050)
+    en_linea = "PORT" in os.environ                 # los servicios de hosting definen PORT
+    app.run(debug=False, host="0.0.0.0" if en_linea else "127.0.0.1", port=int(os.environ.get("PORT", 8050)))
